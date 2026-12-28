@@ -1,5 +1,5 @@
 name: "Trek"
-version: "5.2.0"
+version: "5.3.1"
 slug: "trek"
 description: "Trek: A self-hosted, real-time collaborative travel planner with maps, budgets, packing lists, a journal, and AI built in."
 url: "https://github.com/glancep/hassio-addons/trek"
@@ -9,7 +9,7 @@ arch:
   - aarch64
 
 # The base image already ships its own ENTRYPOINT (dumb-init) and handles
-# privilege drop itself (root -> node via gosu). Disable HA's own init
+# privilege drop itself (root -> node). Disable HA's own init
 # wrapper so we don't double up on PID 1 handling.
 init: false
 
