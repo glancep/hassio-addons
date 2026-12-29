@@ -1,5 +1,39 @@
 # Changelog
 
+## v5.3.1 - Places, Atlas, and security updates
+
+Updated the bundled Trek image from 5.2.0 to 5.3.1, including the 5.2.1,
+5.2.2, and 5.3.0 releases.
+
+### Upgrade notes
+
+- Back up the add-on before updating. Database changes run on first startup.
+- Keep the existing `encryption_key` unchanged.
+- If two-factor authentication is required, users without a second factor
+  should set one up before updating; access to MCP, file downloads, and plugin
+  pages is now restricted until setup is complete.
+- If a reverse proxy rewrites the Host header, set `app_url` or
+  `allowed_origins` to a trusted origin to avoid rejected browser writes.
+  Passkeys used on other hosts require their exact origins in
+  `WEBAUTHN_ORIGINS` (via `env_vars`) or the admin settings.
+- If a PostgreSQL `TREK_DB_URL` specifies `sslcert` or `sslkey`, both files
+  must be readable and `sslmode=verify-full` is required.
+- Purge the cache after updating if using Cloudflare or another CDN.
+
+### Upstream highlights
+
+- **v5.2.1:** Launched the mobile apps and fixed Mapbox and booking imports.
+  [Release notes](https://github.com/liketrek/TREK/releases/tag/v5.2.1)
+- **v5.2.2:** Improved mobile sign-in and identity-provider sign-out, and fixed
+  security issues.
+  [Release notes](https://github.com/liketrek/TREK/releases/tag/v5.2.2)
+- **v5.3.0:** Replaced Collections with Places, added a 3D Atlas and public
+  Journey links, refreshed the interface, and fixed security issues.
+  [Release notes](https://github.com/liketrek/TREK/releases/tag/v5.3.0)
+- **v5.3.1:** Fixed upgrade, offline sync, booking email, and Places issues,
+  addressed security issues, and added tour planning improvements.
+  [Release notes](https://github.com/liketrek/TREK/releases/tag/v5.3.1)
+
 ## v5.2.0 - database and trip updates
 
 Updated the bundled Trek image from 3.4.1 to 5.2.0.

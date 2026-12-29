@@ -74,14 +74,7 @@ done
 echo "Starting Trek..."
 
 # --- Hand off to Trek's own startup logic --------------------------------
-# Reuses the same preflight check, chown, and privilege-drop pattern as
-# the base image's own CMD, just invoked from our wrapper instead.
-if [ ! -f /app/server/dist/index.js ]; then
-  echo "FATAL: TREK application files missing from image (unexpected — base image issue)."
-  exit 1
-fi
-
+# Ensure existing persistent files are owned by the node user before the
+# upstream entrypoint checks the image and drops privileges.
 chown -R node:node /data/trek-data /data/trek-uploads
-
-cd /app/server
-exec gosu node node --require tsconfig-paths/register dist/index.js
+exec /usr/local/bin/trek-entrypoint
